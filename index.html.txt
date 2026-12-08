@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Персональне портфоліо графічного та вебдизайнера Олександра Савінського. Брендинг, UI/UX дизайн, поліграфія та 3D-моделювання.">
+  <title>Портфоліо дизайнера | Олександр Савінський</title>
+  <style>
+    :root {
+      --bg-main: #0F1115;
+      --bg-card: #181B22;
+      --border: #282C37;
+      --primary: #3B82F6;
+      --primary-hover: #2563EB;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Шапка та анімоване меню */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15, 17, 21, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 24px; max-width: 1200px; margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.25rem; font-weight: 700; color: var(--text-main);
+      text-decoration: none; letter-spacing: 0.5px;
+    }
+    .logo span { color: var(--primary); }
+    nav ul { display: flex; list-style: none; gap: 28px; }
+    nav a {
+      position: relative; display: inline-block; padding-bottom: 4px;
+      color: var(--text-muted); text-decoration: none; font-weight: 500;
+      transition: color 0.25s ease;
+    }
+    nav a::after {
+      content: ""; position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 2px; background-color: var(--primary);
+      transform: scaleX(0); transform-origin: center;
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    nav a:hover { color: #FFFFFF; }
+    nav a:hover::after { transform: scaleX(1); }
+
+    /* Hero секція */
+    #hero { padding: 80px 0; border-bottom: 1px solid var(--border); }
+    .hero-grid {
+      display: flex; align-items: center; justify-content: space-between; gap: 40px;
+    }
+    .hero-text { flex: 1; }
+    .badge-top {
+      display: inline-block; padding: 6px 14px; margin-bottom: 16px;
+      background: rgba(59, 130, 246, 0.12); color: var(--primary);
+      border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 20px;
+      font-size: 0.85rem; font-weight: 600;
+    }
+    #hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.2; margin-bottom: 20px;
+    }
+    #hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 540px; margin-bottom: 32px; }
+
+    @keyframes pulse-glow {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35); }
+      50% { transform: scale(1.03); box-shadow: 0 8px 26px rgba(59, 130, 246, 0.65); }
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 28px; background: var(--primary); color: #FFFFFF;
+      text-decoration: none; font-weight: 600; border-radius: var(--radius-sm);
+      animation: pulse-glow 3s infinite ease-in-out;
+      transition: background 0.3s ease;
+    }
+    .btn-primary:hover { background: var(--primary-hover); animation-play-state: paused; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .hero-visual img {
+      width: 300px; height: 300px; object-fit: cover; border-radius: 50%;
+      border: 3px solid var(--primary);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      animation: float 4.5s infinite ease-in-out;
+    }
+
+    /* Галерея робіт (Flexbox) */
+    section { padding: 72px 0; }
+    .section-title { font-size: 2rem; margin-bottom: 12px; }
+    .section-subtitle { color: var(--text-muted); margin-bottom: 36px; }
+
+    .portfolio-grid {
+      display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch;
+    }
+    .project-card {
+      flex: 1 1 320px; min-width: 280px;
+      display: flex; flex-direction: column;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(59, 130, 246, 0.5);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    }
+    .card-image { position: relative; width: 100%; height: 210px; overflow: hidden; }
+    .card-image img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .project-card:hover .card-image img { transform: scale(1.08); }
+    .category-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(15, 17, 21, 0.85); color: var(--primary);
+      padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .project-card:hover .category-badge { background: var(--primary); color: #FFF; }
+    .card-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+    .card-content h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .card-content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .tech-tags span {
+      background: var(--bg-main); color: var(--text-muted);
+      border: 1px solid var(--border); padding: 3px 8px;
+      border-radius: 6px; font-size: 0.75rem;
+    }
+    .btn-card {
+      margin-top: auto; align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; color: var(--primary);
+      border: 1px solid var(--primary); border-radius: var(--radius-sm);
+      text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .btn-card:hover { background: var(--primary); color: #FFFFFF; }
+    .btn-card .arrow { transition: transform 0.25s ease; }
+    .btn-card:hover .arrow { transform: translateX(6px); }
+
+    /* Про мене та Контакти */
+    #about { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .about-box { max-width: 760px; }
+    .about-box p { color: var(--text-muted); margin-bottom: 16px; font-size: 1.05rem; }
+
+    form {
+      max-width: 560px; display: flex; flex-direction: column; gap: 16px;
+      background: var(--bg-card); padding: 28px; border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    label { font-size: 0.9rem; font-weight: 500; }
+    input, textarea {
+      width: 100%; padding: 12px; background: var(--bg-main);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      color: var(--text-main); font-size: 16px; font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    }
+    button[type="submit"] {
+      padding: 14px; background: var(--primary); color: #FFFFFF;
+      border: none; border-radius: var(--radius-sm); font-size: 1rem;
+      font-weight: 600; cursor: pointer; min-height: 48px;
+      transition: background 0.3s ease;
+    }
+    button[type="submit"]:hover { background: var(--primary-hover); }
+
+    footer {
+      text-align: center; padding: 28px; color: var(--text-muted);
+      border-top: 1px solid var(--border); font-size: 0.9rem;
+    }
+
+    /* Адаптивність */
+    @media (max-width: 768px) {
+      .header-inner { flex-direction: column; gap: 12px; }
+      .hero-grid { flex-direction: column; text-align: center; }
+      #hero p { margin-left: auto; margin-right: auto; }
+      .hero-visual img { width: 240px; height: 240px; }
+      .project-card { flex: 1 1 calc((100% - 24px) / 2); max-width: calc((100% - 24px) / 2); }
+    }
+
+    @media (max-width: 480px) {
+      nav ul { gap: 8px; flex-wrap: wrap; justify-content: center; }
+      nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 12px; }
+      .btn-primary { width: 100%; }
+      .project-card { flex: 1 1 100%; max-width: 100%; min-width: 0; }
+      .btn-card { width: 100%; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="#hero" class="logo">Savinskyi<span>Design</span></a>
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="#works">Роботи</a></li>
+          <li><a href="#about">Про мене</a></li>
+          <li><a href="#contact">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="badge-top">Олександр Савінський • ОПП «Дизайн»</span>
+          <h1>Графічний та UI/UX дизайн із увагою до кожної деталі</h1>
+          <p>Створюю візуальну айдентику, поліграфічну продукцію, адаптивні вебсайти та 3D-прототипи. Поєдную естетику типографіки з сучасними вебтехнологіями.</p>
+          <a href="#works" class="btn-primary">Переглянути портфоліо</a>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Портрет дизайнера Олександра Савінського">
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="container">
+        <h2 class="section-title">Вибрані проєкти</h2>
+        <p class="section-subtitle">Кейси з брендингу, веброзробки, пакування та цифрового мистецтва</p>
+
+        <div class="portfolio-grid">
+          <article class="project-card">
+            <figure class="card-image">
+              <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80" alt="Айдентика кав'ярні Coffee Bloom">
+              <span class="category-badge">Брендинг</span>
+            </figure>
+            <div class="card-content">
+              <h3>Айдентика кав'ярні «Coffee Bloom»</h3>
+              <p>Розробка концепції логотипа, фірмової поліграфічної продукції та стаканчиків з урахуванням CMYK-профілю.</p>
+              <div class="tech-tags"><span>Illustrator</span><span>Photoshop</span><span>Prepress</span></div>
+              <a href="#contact" class="btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="card-image">
+              <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80" alt="Вебсайт студії інтер'єру">
+              <span class="category-badge">Вебдизайн</span>
+            </figure>
+            <div class="card-content">
+              <h3>Сайт студії інтер'єру «Minimal Space»</h3>
+              <p>Проєктування модульної сітки у Figma та адаптивна верстка багатосторінкового портфоліо з галереєю реалізованих проєктів.</p>
+              <div class="tech-tags"><span>Figma</span><span>HTML5</span><span>CSS Flexbox</span></div>
+              <a href="#contact" class="btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="card-image">
+              <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80" alt="Генеративні постери">
+              <span class="category-badge">Creative Coding</span>
+            </figure>
+            <div class="card-content">
+              <h3>Серія постерів «Sound Waves»</h3>
+              <p>Генеративна графіка, що реагує на звукові хвилі та експортується у векторний формат для широкоформатного друку.</p>
+              <div class="tech-tags"><span>p5.js</span><span>JavaScript</span><span>Print</span></div>
+              <a href="#contact" class="btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="card-image">
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="3D-моделювання">
+              <span class="category-badge">3D-дизайн</span>
+            </figure>
+            <div class="card-content">
+              <h3>Прототип корпусу настільної лампи</h3>
+              <p>Параметричне 3D-моделювання деталей та підготовка моделі у слайсері UltiMaker Cura для друку PLA-пластиком.</p>
+              <div class="tech-tags"><span>Blender</span><span>Cura</span><span>3D Print</span></div>
+              <a href="#contact" class="btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="card-image">
+              <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80" alt="Дизайн пакування">
+              <span class="category-badge">Пакування</span>
+            </figure>
+            <div class="card-content">
+              <h3>Лінійка шоколаду «Nordic Taste»</h3>
+              <p>Конструювання розгортки коробки, підбір дизайнерського картону та підготовка макетів до офсетного друку з пантонами.</p>
+              <div class="tech-tags"><span>InDesign</span><span>Illustrator</span><span>Pantone</span></div>
+              <a href="#contact" class="btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="card-image">
+              <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="Мобільний застосунок">
+              <span class="category-badge">UI/UX Design</span>
+            </figure>
+            <div class="card-content">
+              <h3>Мобільний застосунок «EcoTrack»</h3>
+              <p>Дизайн-система та інтерактивний прототип трекера екологічних звичок із гейміфікацією.</p>
+              <div class="tech-tags"><span>Figma</span><span>UI Kit</span><span>Prototyping</span></div>
+              <a href="#contact" class="btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-box">
+        <h2 class="section-title">Про мене</h2>
+        <p>Я — Олександр Савінський, студент 2-го курсу спеціальності 186 «Видавництво та поліграфія» (ОПП «Дизайн») ВСП «КФКТЕ НАУ».</p>
+        <p>Спеціалізуюся на створенні сучасних візуальних комунікацій: від додрукарської підготовки багатосторінкових видань до проєктування адаптивних вебінтерфейсів на HTML5 та CSS3.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Зв'язатися зі мною</h2>
+        <p class="section-subtitle">Відкритий до співпраці та цікавих дизайн-проєктів</p>
+        <form action="#" method="post" onsubmit="event.preventDefault(); alert('Дякую! Повідомлення успішно надіслано Олександру Савінському.');">
+          <div>
+            <label for="name">Ваше ім'я</label>
+            <input type="text" id="name" name="name" placeholder="Введіть ваше ім'я" required>
+          </div>
+          <div>
+            <label for="email">Електронна пошта</label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+          </div>
+          <div>
+            <label for="message">Повідомлення</label>
+            <textarea id="message" name="message" rows="4" placeholder="Опишіть ваш проєкт..." required></textarea>
+          </div>
+          <button type="submit">Надіслати повідомлення</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Олександр Савінський | ВСП «КФКТЕ НАУ»</p>
+  </footer>
+</body>
+</html>
